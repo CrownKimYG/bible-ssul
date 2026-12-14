@@ -16,15 +16,19 @@ h1, h2 { font-family: var(--serif); font-weight: 800; line-height: 1.35; margin:
 .meta { margin: 0; color: var(--cap); font-size: 14px; }
 .meta span + span, .meta span + button.cite { margin-left: 14px; padding-left: 14px; border-left: 1px solid #4a4032; }
 
-.top { max-width: 1040px; margin: 0 auto; padding: 18px 20px 14px; display: flex; gap: 20px; align-items: baseline; border-bottom: 1px solid var(--rule); }
-.top .mark { font-family: var(--serif); font-weight: 800; font-size: 22px; text-decoration: none; }
-.top .crumb { color: var(--cap); font-size: 14px; text-decoration: none; }
+.top { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; gap: 28px; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+.top nav { display: flex; gap: 28px; align-items: baseline; }
+.top nav a { color: var(--soft); font-size: 15px; text-decoration: none; padding-bottom: 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.top nav a:hover { color: var(--gold); }
+.top nav a[aria-current] { color: var(--gold); border-bottom-color: var(--gold); }
+.top nav .mark { font-family: var(--serif); font-weight: 800; font-size: 22px; color: var(--gold); }
+.top .crumb { color: var(--cap); font-size: 14px; text-decoration: none; white-space: nowrap; }
 .top .crumb:hover { color: var(--gold); }
 
 /* 메인 */
 .home { max-width: 1006px; margin: 0 auto; padding: 0 20px 72px; }
-.mast { max-width: 966px; margin: 0 auto 48px; }
-.mast img { display: block; width: 100%; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
+.mast { max-width: 966px; margin: 28px auto 44px; line-height: 0; }
+.mast img { display: block; width: 100%; height: auto; }
 .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; }
 .work .frame { display: block; line-height: 0; }
 .work .frame img { display: block; width: 100%; transition: filter .2s; }
@@ -144,9 +148,62 @@ button.ref:focus-visible, button.cite:focus-visible, .psg-tab:focus-visible { ou
 @media (max-width: 760px) { .lex-body { padding: 22px 18px 26px; } .lex-body h2 { font-size: 24px; } }
 
 
+/* 성경 읽기 */
+.bible, .board { max-width: 760px; margin: 0 auto; padding: 36px 20px 80px; }
+.bible h1, .board h1 { font-size: 34px; margin-bottom: 20px; }
+.b-crumb { margin: 0 0 10px; font-size: 14px; color: var(--cap); }
+.b-crumb a { color: var(--cap); text-decoration: none; } .b-crumb a:hover { color: var(--gold); }
+.b-crumb .sep { margin: 0 8px; color: #4a4032; }
+.b-part { margin-top: 34px; }
+.b-part h2 { font-size: 19px; color: var(--gold); padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.b-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0 18px; }
+.b-books a { color: var(--ink); text-decoration: none; padding: 5px 0; } .b-books a:hover { color: var(--gold); }
+.b-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; margin-top: 24px; }
+.b-chapters a { text-align: center; padding: 6px 0; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+.b-chapters a:hover { border-color: var(--gold); color: var(--gold); }
+.b-text { margin-top: 26px; min-height: 40vh; }
+.b-text .vs { font-family: var(--serif); font-size: 18px; line-height: 2; margin-bottom: 4px; scroll-margin-top: 30vh; }
+.b-text[lang="en"] .vs { font-family: Georgia, "Times New Roman", serif; line-height: 1.85; margin-bottom: 8px; }
+.b-text .vn { font-family: var(--sans); font-size: 12px; margin-right: 6px; }
+.b-text .vs.on { color: var(--gold); }
+.b-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 15px; }
+.b-nav .next { margin-left: auto; text-align: right; }
+
+/* 커뮤니티 게시판 */
+.bd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.bd-who { margin-right: auto; color: var(--soft); font-size: 15px; }
+.bd-btn { display: inline-block; font: inherit; font-size: 14px; line-height: 1.5; color: var(--gold); background: none; border: 1px solid #4a4032; padding: 7px 14px; cursor: pointer; text-decoration: none; }
+.bd-btn:hover { border-color: var(--gold); } .bd-btn.main { border-color: var(--gold); font-weight: 700; } .bd-btn:disabled { opacity: .5; cursor: default; }
+.bd-btn:focus-visible, .bd-del:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.bd-msg { margin: 12px 0 0; color: var(--who); font-size: 14px; } .bd-msg:empty { display: none; }
+.bd-view { margin-top: 22px; }
+.bd-view > .bd-btn { margin-top: 20px; }
+.bd-list, .bd-clist { list-style: none; margin: 0; padding: 0; }
+.bd-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.bd-title { color: var(--ink); font-size: 17px; text-decoration: none; overflow-wrap: anywhere; } .bd-title:hover { color: var(--gold); }
+.bd-meta { margin: 0; color: var(--cap); font-size: 13px; }
+.bd-empty, .bd-hint { margin: 0; color: var(--cap); }
+.bd-back { font-size: 14px; }
+.bd-post h2 { font-size: 26px; margin: 18px 0 6px; overflow-wrap: anywhere; }
+.bd-body, .bd-cbody { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bd-body { margin-top: 22px; }
+.bd-comments { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.bd-comments h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 6px; }
+.bd-clist { margin-bottom: 20px; } .bd-clist li { padding: 12px 0; border-bottom: 1px solid var(--rule); } .bd-cbody { margin: 0 0 2px; }
+.bd-form { display: grid; gap: 14px; margin-top: 18px; }
+.bd-form label { display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
+.bd-form input, .bd-form textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #000; border: 1px solid #4a4032; border-radius: 0; padding: 10px 12px; }
+.bd-form input:focus, .bd-form textarea:focus { outline: none; border-color: var(--gold); }
+.bd-form .bd-btn { justify-self: start; }
+.bd-del { font: inherit; font-size: 13px; color: var(--cap); background: none; border: 0; padding: 0; margin-left: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
 @media (max-width: 760px) {
   .wall { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
-  .mast { margin-bottom: 32px; }
+  .mast { margin: 18px auto 30px; }
+  .mast img { aspect-ratio: 335 / 190; object-fit: cover; object-position: 64% 50%; }
+  .top { gap: 16px; } .top nav { gap: 20px; } .top .crumb { display: none; }
+  .bible h1, .board h1 { font-size: 28px; }
+  .b-text { font-size: 17px; }
   .cover { grid-template-columns: 1fr; gap: 22px; }
   .cover img { max-width: 300px; }
   .cover h1 { font-size: 32px; }

@@ -1,0 +1,1 @@
+window.SSUL = {"supabaseUrl": "", "supabaseKey": ""};
