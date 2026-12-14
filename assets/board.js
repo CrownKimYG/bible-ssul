@@ -65,6 +65,8 @@
     });
   }
 
+  // 보여 줄 로그인 버튼은 tools/site_config.json 의 logins 가 정한다 (Supabase 에서 켠 것만 적는다).
+  var LOGIN = { google: 'Google로 로그인', kakao: '카카오로 로그인' };
   function login(provider) {
     say('');
     db.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname } })
@@ -75,12 +77,13 @@
     bar.textContent = '';
     if (!me) {
       bar.appendChild(el('span', 'bd-who', '글을 쓰려면 로그인해 줘.'));
-      bar.appendChild(button('Google로 로그인', 'bd-btn', function () { login('google'); }));
-      bar.appendChild(button('카카오로 로그인', 'bd-btn', function () { login('kakao'); }));
+      (C.logins || ['google']).forEach(function (p) {
+        if (LOGIN[p]) bar.appendChild(button(LOGIN[p], 'bd-btn', function () { login(p); }));
+      });
       return;
     }
     bar.appendChild(el('span', 'bd-who', nick ? nick + (admin ? ' (운영자)' : '') : '닉네임을 정해 줘.'));
-    if (nick && !writing) bar.appendChild(link('글쓰기', 'board.html?write=1', 'bd-btn main'));
+    if (!writing) bar.appendChild(link(nick ? '글쓰기' : '닉네임 정하기', 'board.html?write=1', 'bd-btn main'));
     bar.appendChild(button('로그아웃', 'bd-btn', function () { db.auth.signOut().then(function () { location.href = 'board.html'; }); }));
   }
 

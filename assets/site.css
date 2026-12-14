@@ -184,6 +184,15 @@ button.ref:focus-visible, button.cite:focus-visible, .psg-tab:focus-visible { ou
 .bd-meta { margin: 0; color: var(--cap); font-size: 13px; }
 .bd-empty, .bd-hint { margin: 0; color: var(--cap); }
 .bd-back { font-size: 14px; }
+.bd-foot { margin: 56px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; }
+.bd-foot a { color: var(--cap); } .bd-foot a:hover { color: var(--gold); }
+.policy { line-height: 1.8; }
+.policy h1 { margin-bottom: 6px; }
+.policy h2 { font-size: 20px; margin: 40px 0 10px; }
+.policy p { margin: 12px 0; }
+.policy ul { margin: 12px 0; padding-left: 20px; }
+.policy li { margin: 6px 0; }
+.policy li::marker { color: var(--gold); }
 .bd-post h2 { font-size: 26px; margin: 18px 0 6px; overflow-wrap: anywhere; }
 .bd-body, .bd-cbody { white-space: pre-wrap; overflow-wrap: anywhere; }
 .bd-body { margin-top: 22px; }
