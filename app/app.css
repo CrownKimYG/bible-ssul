@@ -1,0 +1,39 @@
+/* 같이 읽는 성경. 한 화면짜리 앱이라 모양도 여기 하나뿐이다. */
+:root { --bg: #fbfaf6; --ink: #23261f; --soft: #626859; --line: #dcdfd3; --act: #285c45; --on: #fff; --pick: #f3e7b4; --read: 20px; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #191c1a; --ink: #e8e6dc; --soft: #aeb3a6; --line: #3c423c; --act: #9fd0b5; --on: #14241c; --pick: #4a4426; } }
+:root[data-size="2"] { --read: 24px; } :root[data-size="3"] { --read: 30px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+button { min-height: 44px; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 4px max(20px, calc(50% - 320px)); background: var(--bg); border-bottom: 1px solid var(--line); }
+.tools { display: flex; } .tools button { min-width: 44px; padding: 0 10px; font-weight: 600; }
+main, footer { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+h1, h2, .v { font-family: "Nanum Myeongjo", AppleMyungjo, "Noto Serif KR", Batang, Georgia, serif; }
+.date { margin: 36px 0 0; color: var(--soft); }
+h1 { margin: 4px 0 20px; font-size: 34px; line-height: 1.35; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.main { padding: 10px 22px; border-radius: 10px; background: var(--act); color: var(--on); font-weight: 700; }
+.main:disabled { opacity: .5; cursor: default; }
+.text { padding: 0 2px; color: var(--act); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+h2 { margin: 48px 0 16px; font-size: 25px; line-height: 1.4; }
+.v { margin: 0 -8px; padding: 5px 8px; border-radius: 6px; font-size: var(--read); line-height: 1.85; cursor: pointer; scroll-margin: 30vh 0; }
+.v button { min-height: 0; margin-right: 8px; padding: 0 2px; color: var(--act); font: 700 14px/1 -apple-system, "Apple SD Gothic Neo", sans-serif; }
+.v.on, .v.now { background: var(--pick); }
+.share { margin-top: 64px; padding-top: 8px; border-top: 2px solid var(--ink); scroll-margin-top: 60px; }
+.share h2 { margin-top: 28px; }
+form { display: grid; gap: 12px; justify-items: start; }
+label { width: 100%; }
+input { width: 100%; min-height: 54px; margin-top: 8px; padding: 10px 14px; border: 1px solid var(--soft); border-radius: 10px; background: transparent; font-size: 18px; }
+.ref { margin: 0; color: var(--soft); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.msg { min-height: 1.6em; margin: 8px 0 0; color: var(--act); font-weight: 600; }
+.count { margin: 24px 0 4px; font-weight: 700; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { padding: 18px 0 8px; border-top: 1px solid var(--line); }
+.lines p { margin: 0; font-size: 19px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; color: var(--soft); font-size: 15px; }
+.meta button { padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+footer { margin-top: 64px; padding-bottom: 48px; color: var(--soft); font-size: 14px; } footer p { margin: 0 0 6px; } footer a { color: inherit; }
+.policy h1 { margin-top: 36px; } .policy h2 { font-size: 20px; margin: 32px 0 8px; } .policy li { margin: 6px 0; }
