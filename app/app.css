@@ -35,5 +35,10 @@ input { width: 100%; min-height: 54px; margin-top: 8px; padding: 10px 14px; bord
 .lines p { margin: 0; font-size: 19px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; color: var(--soft); font-size: 15px; }
 .meta button { padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+h2.now { background: var(--pick); border-radius: 6px; }
+h2 { scroll-margin-top: 70px; }
+.voice { margin: -10px 0 12px; } .voice .text { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 18px; padding: 12px max(20px, calc(50% - 320px)) calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 2px solid var(--ink); }
+.dock[hidden] { display: none; } .what { margin-right: auto; font-weight: 700; } .what small { display: block; color: var(--soft); font-weight: 400; font-size: 14px; } .time { font-variant-numeric: tabular-nums; }
 footer { margin-top: 64px; padding-bottom: 48px; color: var(--soft); font-size: 14px; } footer p { margin: 0 0 6px; } footer a { color: inherit; }
 .policy h1 { margin-top: 36px; } .policy h2 { font-size: 20px; margin: 32px 0 8px; } .policy li { margin: 6px 0; }

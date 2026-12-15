@@ -8,13 +8,13 @@
       post: '한 줄 남기기', only: '읽었다고만 남기기', login: '남기려면 Google 로그인이 필요해. 쓴 글은 그대로 둘게.', go: 'Google로 로그인', out: '로그아웃', nick: '사람들에게 보일 닉네임 (2~12자, 한번 정하면 바꿀 수 없어)', nickGo: '이 이름으로 남기기',
       count: function (n) { return n ? '함께 읽은 사람 ' + n + '명' : '아직 아무도 남기지 않았어. 첫 줄을 남겨 줘.'; }, done: '남겼어. 내일 또 같이 읽자.', mine: '이날은 이미 남겼어.', more: '더 보기', del: '지우기', sure: '한 번 더 누르면 지워져', rep: '신고', repd: '신고했어', reps: '신고 ',
       soon: '한 줄 나눔은 아직 준비 중이야.', off2: '한 줄을 불러오지 못했어. 잠시 뒤에 새로 고쳐 줘.', invite: '같이 읽자고 보내기', copied: '주소를 복사했어.', inviteText: '하루 30분, 같은 곳을 같이 읽자.', noVoice: '이 기기에는 읽어 주는 목소리가 없어.',
-      taken: '이미 쓰는 닉네임이야.', badNick: '닉네임은 2~12자로 정해 줘.', link: '한 줄에는 주소를 넣을 수 없어.', err: '잘 안 됐어. 잠시 뒤에 다시 해 줘.', src: '개역한글판 (대한성서공회, 1961년)', policy: '개인정보처리방침' },
+      taken: '이미 쓰는 닉네임이야.', badNick: '닉네임은 2~12자로 정해 줘.', link: '한 줄에는 주소를 넣을 수 없어.', err: '잘 안 됐어. 잠시 뒤에 다시 해 줘.', rec: '내 목소리로 녹음', reRec: '다시 녹음', hearMe: '내 목소리 듣기', file: '파일로 저장', recOn: ' 녹음 중', pause: '잠깐 멈추기', cont: '이어서 녹음', save: '다 읽었어', cancel: '취소', listening: '듣는 중', noMic: '마이크를 쓸 수 없어. 브라우저에서 마이크를 허용해 줘.', recFail: '녹음을 저장하지 못했어. 저장 공간을 확인해 줘.', recNote: '녹음은 이 기기에만 저장돼. 다른 사람에게는 들리지 않아.', src: '개역한글판 (대한성서공회, 1961년)', policy: '개인정보처리방침' },
     en: { name: 'Read the Bible Together', other: '한국어', size: 'Change text size', about: 'about 30 min', listen: 'Listen', stop: 'Stop', resume: 'Back to where I was', toLines: 'See what others wrote', prev: 'Yesterday', next: 'Back to today',
       loading: 'Loading the text.', fail: 'The text did not load. Please refresh in a moment.', ask: 'Which line stayed with you today?', hint: 'Tap a verse above to attach your line to it.', at: '', off: 'Remove verse',
       post: 'Share my line', only: 'Just say I read it', login: 'Sign in with Google to share. Your line will be kept.', go: 'Sign in with Google', out: 'Sign out', nick: 'Nickname others will see (2–12 characters, cannot be changed later)', nickGo: 'Share with this name',
       count: function (n) { return n ? n + (n === 1 ? ' person' : ' people') + ' read this together' : 'No one has written yet. Be the first.'; }, done: 'Shared. See you tomorrow.', mine: 'You already shared for this day.', more: 'Show more', del: 'Delete', sure: 'Tap again to delete', rep: 'Report', repd: 'Reported', reps: 'Reports ',
       soon: 'Sharing is not open yet.', off2: 'The lines did not load. Please refresh in a moment.', invite: 'Invite someone to read', copied: 'Link copied.', inviteText: 'Let’s read the same passage, 30 minutes a day.', noVoice: 'This device has no voice for reading aloud.',
-      taken: 'That nickname is taken.', badNick: 'Use 2–12 characters.', link: 'Links are not allowed in a line.', err: 'That did not work. Please try again in a moment.', src: 'World English Bible (public domain)', policy: 'Privacy (Korean)' }
+      taken: 'That nickname is taken.', badNick: 'Use 2–12 characters.', link: 'Links are not allowed in a line.', err: 'That did not work. Please try again in a moment.', rec: 'Record my voice', reRec: 'Record again', hearMe: 'Hear my voice', file: 'Save as file', recOn: ' – recording', pause: 'Pause', cont: 'Resume', save: 'Done reading', cancel: 'Cancel', listening: 'Listening', noMic: 'The microphone is not available. Please allow it in your browser.', recFail: 'The recording could not be saved. Check your storage space.', recNote: 'Recordings stay on this device. No one else can hear them.', src: 'World English Bible (public domain)', policy: 'Privacy (Korean)' }
   };
   function load(s, k) { try { return JSON.parse(s.getItem(k)) || {}; } catch (e) { return {}; } }
   function save(s, k, v) { try { s.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -29,6 +29,7 @@
   function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function dayNo(k) { var n = Math.round((Date.parse(k) - Date.parse(C.start)) / 864e5) % C.days; return (n + C.days) % C.days + 1; }
   function bookOf(b) { return C.books[b - 1][set.lang === 'ko' ? 0 : 1]; }
+  function chName(c) { var p = c.split(':'); return bookOf(+p[0]) + ' ' + p[1] + (set.lang === 'ko' ? '장' : ''); }
   function refText(v) { var p = v.split(':'); return bookOf(+p[0]) + ' ' + p[1] + ':' + p[2]; }
   function title() {
     var a = data.ch[0], z = data.ch[data.ch.length - 1], ko = set.lang === 'ko', u = ko ? '장' : '';
@@ -43,7 +44,7 @@
     if (draft.day !== k) draft = { day: k };
     draw();
     fetch('day/' + dayNo(k) + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { if (no !== loadNo) return; data = d; draw(); if (draft.back) { draft.back = 0; keep(); $('share').scrollIntoView(); } })
+      .then(function (d) { if (no !== loadNo) return; data = d; draw(); loadVoices(no); if (draft.back) { draft.back = 0; keep(); $('share').scrollIntoView(); } })
       .catch(function () { if (no === loadNo) { data = 'x'; draw(); } });
     lines(true);
   }
@@ -57,17 +58,18 @@
     if (!data || data === 'x') { root.appendChild(el('p', 'date', data ? t.fail : t.loading)); return; }
     var when = date().toLocaleDateString(set.lang === 'ko' ? 'ko-KR' : 'en-US', { month: 'long', day: 'numeric', weekday: 'long' });
     add(root, el('p', 'date', when + ' · ' + t.about), el('h1', '', title()));
-    var acts = el('div', 'acts'), hear = btn(t.listen, 'main', listen); hear.id = 'hear';
+    var acts = el('div', 'acts'), hear = btn(t.listen, 'main', function () { listen(); }); hear.id = 'hear';
     var mark = set.pos && set.pos.day === key(date()) ? set.pos.v : '';
     add(acts, hear, mark && btn(t.resume, 'text', function () { go(mark); }), btn(t.toLines, 'text', function () { $('share').scrollIntoView(); }),
-      (back || key(date()) > C.start) && btn(back ? t.next : t.prev, 'text', function () { back = back ? 0 : 1; open(); scrollTo(0, 0); }));
+      (back || key(date()) > C.start) && btn(back ? t.next : t.prev, 'text', function () { if (rec) return; back = back ? 0 : 1; open(); scrollTo(0, 0); }));
     root.appendChild(acts);
     data.ch.forEach(function (ch) {
-      root.appendChild(el('h2', '', bookOf(ch.b) + ' ' + ch.c + (set.lang === 'ko' ? '장' : '')));
+      var head = el('h2', '', chName(ch.b + ':' + ch.c)), tools = el('div', 'row voice');
+      head.id = 'h' + ch.b + ':' + ch.c; tools.id = 'r' + ch.b + ':' + ch.c; add(root, head, tools); voiceRow(ch.b + ':' + ch.c);
       ch[set.lang].forEach(function (s, i) {
         if (!s) return;
         var v = ch.b + ':' + ch.c + ':' + (i + 1), p = el('p', 'v' + (draft.verse === v ? ' on' : '')), num = el('button', '', String(i + 1));
-        p.id = 'v' + v; num.type = 'button'; num.setAttribute('aria-label', refText(v)); num.setAttribute('aria-pressed', draft.verse === v ? 'true' : 'false');
+        p.id = 'v' + v; p.dataset.c = ch.b + ':' + ch.c; num.type = 'button'; num.setAttribute('aria-label', refText(v)); num.setAttribute('aria-pressed', draft.verse === v ? 'true' : 'false');
         p.addEventListener('click', function () { if (String(getSelection())) return; pick(draft.verse === v ? '' : v); });
         add(p, num, document.createTextNode(s)); root.appendChild(p);
       });
@@ -80,26 +82,114 @@
   }
   function mark(v, on) { var p = $('v' + v); if (p) { p.classList.toggle('on', on); p.firstChild.setAttribute('aria-pressed', String(on)); } }
 
-  // ── 듣기: 기기의 목소리로 한 절씩 ──
-  var run = 0, talking = false;
-  function hush() { run++; talking = false; if (window.speechSynthesis) speechSynthesis.cancel(); var n = document.querySelector('.v.now'); if (n) n.classList.remove('now'); var h = $('hear'); if (h) h.textContent = t.listen; }
-  function listen() {
-    if (talking) { hush(); return; }
+  // ── 듣기: 녹음한 장은 내 목소리로, 나머지는 기기의 목소리로 한 절씩 ──
+  var run = 0, talking = false, au = new Audio();
+  var HUSH = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+  function unmark() { var n = document.querySelector('.now'); if (n) n.classList.remove('now'); }
+  function hush() { run++; talking = false; au.onended = au.onerror = null; au.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); unmark(); var h = $('hear'); if (h) h.textContent = t.listen; if (!rec) bar(); }
+  function listen(only) {
+    if (rec) return;
+    if (talking && !only) { hush(); return; }
+    hush();
     var S = window.speechSynthesis, all = S ? S.getVoices().filter(function (v) { return v.lang.slice(0, 2).toLowerCase() === set.lang; }) : [];
-    if (!S || (S.getVoices().length && !all.length)) { alert(t.noVoice); return; }
-    var voice = all.filter(function (v) { return v.localService; })[0] || all[0], list = [].slice.call(document.querySelectorAll('.v')), my = ++run;
-    var from = set.pos && set.pos.day === key(date()) ? list.indexOf($('v' + set.pos.v)) : 0, i = Math.max(0, from);
-    S.cancel(); talking = true; $('hear').textContent = t.stop;
+    var can = S && (!S.getVoices().length || all.length), list = [].slice.call(document.querySelectorAll('.v'));
+    if (only) list = list.filter(function (p) { return p.dataset.c === only; });
+    if (!can && !list.some(function (p) { return mine(p.dataset.c); })) { alert(t.noVoice); return; }
+    var voice = all.filter(function (v) { return v.localService; })[0] || all[0], my = ++run;
+    var i = only || !set.pos || set.pos.day !== key(date()) ? 0 : Math.max(0, list.indexOf($('v' + set.pos.v)));
+    talking = true; $('hear').textContent = t.stop; bar();
+    if (list[i] && !mine(list[i].dataset.c)) { au.src = HUSH; au.play().catch(function () {}); }     // 휴대폰은 누른 순간에 한 번 틀어 둔 소리만 나중에 이어서 튼다
+    function bad() { if (my === run) { hush(); alert(t.noVoice); } }
     (function say() {
       if (my !== run) return;
-      var old = document.querySelector('.v.now'); if (old) old.classList.remove('now');
-      if (i >= list.length) { hush(); $('share').scrollIntoView(); return; }
-      var p = list[i++], u = new SpeechSynthesisUtterance(p.lastChild.textContent); p.classList.add('now'); p.scrollIntoView({ block: 'center' });
+      unmark();
+      while (i < list.length && !can && !mine(list[i].dataset.c)) i++;
+      if (i >= list.length) { hush(); if (!only) $('share').scrollIntoView(); return; }
+      var p = list[i], c = p.dataset.c, src = mine(c), h = $('h' + c);
+      if (src) {
+        while (i < list.length && list[i].dataset.c === c) i++;
+        h.classList.add('now'); h.scrollIntoView({ block: 'center' });
+        au.src = src.url; au.onended = say; au.onerror = bad; au.play().catch(bad); return;
+      }
+      i++; p.classList.add('now'); p.scrollIntoView({ block: 'center' });
+      var u = new SpeechSynthesisUtterance(p.lastChild.textContent);
       u.lang = set.lang === 'ko' ? 'ko-KR' : 'en-US'; if (voice) u.voice = voice; u.rate = .95;
-      u.onend = say; u.onerror = function () { if (my === run) { hush(); alert(t.noVoice); } };
+      u.onend = say; u.onerror = bad;
       window.ssulNow = u; S.speak(u);     // 잡아 두지 않으면 일부 브라우저가 중간에 onend 를 잃는다
     })();
   }
+
+  // ── 녹음: 장마다 하나, 이 기기(IndexedDB)에만 둔다 ──
+  var voices = {}, rec = null;
+  function vkey(c) { return set.lang + ':' + c; }
+  function mine(c) { return voices[vkey(c)]; }
+  function store(mode, work) {
+    return new Promise(function (ok, no) {
+      var o = indexedDB.open('ssul-voice', 1);
+      o.onupgradeneeded = function () { o.result.createObjectStore('v'); };
+      o.onerror = function () { no(o.error); };
+      o.onsuccess = function () {
+        var tx = o.result.transaction('v', mode), q = work(tx.objectStore('v'));
+        tx.oncomplete = function () { o.result.close(); ok(q.result); };
+        tx.onerror = tx.onabort = function () { o.result.close(); no(tx.error); };
+      };
+    });
+  }
+  function keepVoice(k, blob) { if (voices[k]) URL.revokeObjectURL(voices[k].url); if (blob) voices[k] = { url: URL.createObjectURL(blob), type: blob.type }; else delete voices[k]; }
+  function loadVoices(no) {
+    Object.keys(voices).forEach(function (k) { keepVoice(k); });
+    data.ch.forEach(function (ch) { ['ko', 'en'].forEach(function (l) {
+      var c = ch.b + ':' + ch.c;
+      store('readonly', function (s) { return s.get(l + ':' + c); }).then(function (b) { if (b && no === loadNo) { keepVoice(l + ':' + c, b); voiceRow(c); } }, function () {});
+    }); });
+  }
+  function voiceRow(c) {
+    var r = $('r' + c), v = mine(c); if (!r) return; r.textContent = '';
+    if (!window.MediaRecorder || !navigator.mediaDevices || !window.indexedDB) return;
+    if (!v) { add(r, btn(t.rec, 'text', function () { record(c); })); return; }
+    var f = el('a', 'text', t.file); f.href = v.url; f.download = chName(c) + (/mp4/.test(v.type) ? '.m4a' : /ogg/.test(v.type) ? '.ogg' : '.webm');
+    var d = btn(t.del, 'text', function () {
+      if (rec) return;
+      if (!d.armed) { d.armed = true; d.textContent = t.sure; setTimeout(function () { d.armed = false; d.textContent = t.del; }, 4000); return; }
+      var k = vkey(c); hush(); store('readwrite', function (s) { return s.delete(k); }).then(function () { keepVoice(k); voiceRow(c); }, function () { alert(t.err); });
+    });
+    add(r, btn(t.hearMe, 'text', function () { listen(c); }), btn(t.reRec, 'text', function () { record(c); }), f, d);
+  }
+  function record(c) {
+    if (rec) return;
+    hush(); var me = rec = { c: c, k: vkey(c), chunks: [], ms: 0 };
+    navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } }).then(function (stream) {
+      var type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].filter(function (x) { return MediaRecorder.isTypeSupported(x); })[0];
+      var m = me.m = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 48000 } : {});
+      m.ondataavailable = function (e) { if (e.data.size) me.chunks.push(e.data); };
+      m.onstart = m.onresume = function () { me.from = Date.now(); bar(); };
+      m.onpause = function () { me.ms += Date.now() - me.from; me.from = 0; bar(); };
+      m.onstop = function () {     // 전화가 와서 끊겨도 그때까지 읽은 것은 남긴다
+        stream.getTracks().forEach(function (x) { x.stop(); }); clearInterval(me.tick); if (me.lock) me.lock.release().catch(function () {});
+        var blob = new Blob(me.chunks, { type: (m.mimeType || type || '').split(';')[0] });
+        rec = null; bar();
+        if (me.drop || !blob.size) return;
+        store('readwrite', function (s) { return s.put(blob, me.k); }).then(function () {
+          keepVoice(me.k, blob); voiceRow(c); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+        }, function () { keepVoice(me.k, blob); voiceRow(c); alert(t.recFail); });
+      };
+      m.start(1000); me.tick = setInterval(function () { var n = $('clock'); if (n) n.textContent = clock(me); }, 500);
+      if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { if (rec === me) me.lock = l; else l.release(); }, function () {});
+      $('h' + c).scrollIntoView();
+    }).catch(function () { if (rec === me) rec = null; bar(); alert(t.noMic); });
+  }
+  function clock(r) { var s = Math.floor((r.ms + (r.from ? Date.now() - r.from : 0)) / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function bar() {
+    var b = $('dock'); if (!b) { b = el('div', 'dock'); b.id = 'dock'; document.body.appendChild(b); }
+    b.textContent = ''; b.hidden = !(talking || (rec && rec.m)); if (b.hidden) return;
+    var r = rec;
+    if (!r) { add(b, el('span', 'what', t.listening), btn(t.stop, 'main', hush)); return; }
+    var paused = r.m.state === 'paused', c = el('span', 'time', clock(r)); c.id = 'clock';
+    add(b, add(el('span', 'what'), el('span', '', chName(r.c) + t.recOn + ' '), c, el('small', '', t.recNote)),
+      btn(t.cancel, 'text', function () { r.drop = true; r.m.stop(); }), btn(paused ? t.cont : t.pause, 'text', function () { if (r.m.state === 'paused') r.m.resume(); else r.m.pause(); }),
+      btn(t.save, 'main', function () { r.m.stop(); }));
+  }
+  addEventListener('beforeunload', function (e) { if (rec && rec.m) { e.preventDefault(); e.returnValue = ''; } });
 
   // ── 한 줄 ──
   function share() {
@@ -202,11 +292,11 @@
   }
 
   // ── 시작 ──
-  $('lang').addEventListener('click', function () { hush(); note = ''; set.lang = set.lang === 'ko' ? 'en' : 'ko'; save(localStorage, 'ssul-app', set); var y = first(); draw(); if (y && scrollY > 200) go(y); });
+  $('lang').addEventListener('click', function () { if (rec) return; hush(); note = ''; set.lang = set.lang === 'ko' ? 'en' : 'ko'; save(localStorage, 'ssul-app', set); var y = first(); draw(); if (y && scrollY > 200) go(y); });
   $('size').addEventListener('click', function () { var y = first(); set.size = (set.size || 1) % 3 + 1; save(localStorage, 'ssul-app', set); document.documentElement.dataset.size = set.size; if (y && scrollY > 200) go(y); });
   function first() { var l = document.querySelectorAll('.v'); for (var i = 0; i < l.length; i++) { var r = l[i].getBoundingClientRect(); if (r.bottom > 70) return r.top < innerHeight ? l[i].id.slice(1) : ''; } return ''; }
   var timer; addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(function () { var v = scrollY > 400 && first(); if (v) { set.pos = { day: key(date()), v: v }; save(localStorage, 'ssul-app', set); } }, 400); }, { passive: true });
-  var shown = key(date()); document.addEventListener('visibilitychange', function () { if (!document.hidden && !back && key(date()) !== shown && !draft.text) { shown = key(date()); open(); scrollTo(0, 0); } });
+  var shown = key(date()); document.addEventListener('visibilitychange', function () { if (!document.hidden && !back && !rec && key(date()) !== shown && !draft.text) { shown = key(date()); open(); scrollTo(0, 0); } });
   addEventListener('pagehide', function () { if (window.speechSynthesis) speechSynthesis.cancel(); });
   if (window.speechSynthesis) speechSynthesis.getVoices();
 
